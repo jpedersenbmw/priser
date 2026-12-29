@@ -15,11 +15,12 @@ swap('viewport', /<meta name="viewport"[^>]*>/, `<meta name="viewport" content="
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dåsepriser">
+<meta name="apple-mobile-web-app-title" content="Ydrik">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">`);
 swap('Google Fonts link', /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<link rel="stylesheet" href="app.css">');
+swap('title', /<title>[^<]*<\/title>/, '<title>Ydrik</title>');
 swap('search note', /<meta name="claude:search"[^>]*>\n?/, '');
 swap('end of page', /<\/body>/, '<script src="app.js"></script><script src="finder.js"></script></body>');
 writeFileSync(new URL('../index.html', import.meta.url), h);

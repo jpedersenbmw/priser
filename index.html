@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="da"><head><meta charset="utf-8"><title>Red Bull-priser i Danmark</title>
+<html lang="da"><head><meta charset="utf-8"><title>Ydrik</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#04103f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dåsepriser">
+<meta name="apple-mobile-web-app-title" content="Ydrik">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -36,6 +36,7 @@ header .in{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:cent
 #cans span{display:inline-block;padding:2px 10px;border-radius:20px;white-space:nowrap;background:#04103f}
 header :focus-visible{outline-color:#fff}
 @media(max-width:700px){header{padding-top:28px}header .in{grid-template-columns:1fr;gap:18px}#cans{justify-content:center;gap:16px}#best span{font-size:16px}}
+#cans.mange{gap:8px;flex-wrap:wrap}#cans.mange button{font-size:13px}#cans.mange span{padding:2px 8px}
 </style>
 <header><div class="in"><div><h1 id="h">Red Bull-priser i Danmark</h1><div id="best" aria-live="polite"></div></div>
 <div id="cans" role="group" aria-label="Vælg størrelse"></div>
@@ -282,7 +283,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const day=s=>{const[y,m,d]=s.split('-').map(Number);return d+'. '+['jan.','feb.','mar.','apr.','maj','jun.','jul.','aug.','sep.','okt.','nov.','dec.'][m-1]};
 const unit=r=>r.p/r.c/(st.size?1:r.z/(PR[st.prod].b||25)),per=()=>st.size?'pr. '+PR[st.prod].e:'pr. '+(PR[st.prod].b||25)+' cl',size=r=>(r.c>1?r.c+' × ':'')+num(r.z)+' cl';
 let own=load('rb-own',[]);
-const st=Object.assign({prod:'rb',size:0,pack:0,when:'alle',sort:'u',land:'dk',q:''},load('rb-filter',{}));
+const st=Object.assign({prod:'rb',vr:'',size:0,pack:0,when:'alle',sort:'u',land:'dk',q:''},load('rb-filter',{}));
 const PK=[[0,'Alle pakker'],[1,'1 dåse'],[4,'4-pak'],[6,'6-pak'],[8,'8-pak'],[15,'15-pak'],[18,'18-pak'],[24,'24-pak'],[30,'30-kasse']],WH=[['alle','Nu og kommende'],['nu','Gælder i dag'],['snart','Kommende']];
 const LA=[['dk','Danmark'],['de','Tyskland']],inLand=r=>!!r.g==(st.land=='de');
 const seg=(id,a,k)=>$(id).innerHTML=a.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${st[k]==v}">${t}</button>`).join('');
@@ -299,38 +300,42 @@ const MOTIV={
   tx('Red Bull',c,m+1.5*k,14.5*k,w*.9,'#d8102c',`stroke="#fff" stroke-opacity=".9" stroke-width="${1.1*k}" paint-order="stroke"`)+tx('ENERGY DRINK',c,m+26*k,5.2*k,w*.74,'#d8102c',`stroke="#fff" stroke-opacity=".8" stroke-width=".7" paint-order="stroke"`)},
  br:(w,h)=>{const c=w/2,m=h*.47;return `<rect width="${w}" height="${h}" fill="#f2641c"/><path d="M0 0H${w}V${h*.2}Q${c} ${h*.32} 0 ${h*.16}Z" fill="#ff9a2b"/><path d="M0 ${h*.8}Q${c} ${h*.72} ${w} ${h*.84}V${h}H0Z" fill="#dd4a10"/>`+etiket(c,m,w*.47)},
  cs:(w,h)=>{const c=w/2;return `<rect width="${w}" height="${h}" fill="#17181b"/>${[[.05,.2],[.6,.16],[.82,.3],[.02,.46],[.78,.55],[.08,.74],[.55,.8],[.84,.76],[.3,.12],[.32,.86]].map(([x,y])=>`<path d="M${x*w} ${y*h}l9-7l2 2l-9 7Z" fill="#8d9299" opacity=".6"/>`).join('')}`+tx('SHA',c,h*.45,46,w*.84,'#e9ecef')+tx('KER',c,h*.69,46,w*.84,'#e9ecef')+tx('ORIGINAL',c,h*.77,8.5,w*.7,'#e9ecef')},
- tb:(w,h)=>{const c=w/2,m=h*.53,r=w*.41,i='t'+h;return `<rect width="${w}" height="${h}" fill="#0b7a3a"/>${krone(c,m-r-9,.95,'#f3f5f4')}<circle cx="${c}" cy="${m}" r="${r}" fill="#0a6a32" stroke="#f3f5f4" stroke-width="2"/><circle cx="${c}" cy="${m}" r="${r*.62}" fill="#f3f5f4"/><path d="M-2 ${m-9}Q${c} ${m-12} ${w+2} ${m-9}V${m+9}Q${c} ${m+12}-2 ${m+9}Z" fill="#f3f5f4"/><path d="M0 ${m-7.5}Q${c} ${m-10.5} ${w} ${m-7.5}M0 ${m+7.5}Q${c} ${m+10.5} ${w} ${m+7.5}" fill="none" stroke="#0b7a3a" stroke-width=".7"/><path id="${i}" d="M${c-r*.71} ${m}A${r*.71} ${r*.71} 0 0 1 ${c+r*.71} ${m}" fill="none"/><text font-size="9.5" font-weight="700" fill="#e3cf8a" text-anchor="middle"><textPath href="#${i}" startOffset="50%">TUBORG</textPath></text>`+tx('GRØN',c,m+5.2,15,w*.74,'#12261b')+tx('PILSNER',c,m+r*.86,6,r*.98,'#e3cf8a')}
+ sp:(w,h)=>{const c=w/2;return `<rect width="${w}" height="${h}" fill="#e8ecf0"/><g fill="none" stroke-linecap="round"><path d="M-4 ${h*.3}Q${w*.5} ${h*.08} ${w+4} ${h*.2}" stroke="#12a594" stroke-width="9"/><path d="M-4 ${h*.42}Q${w*.6} ${h*.22} ${w+4} ${h*.36}" stroke="#3b4fc4" stroke-width="4"/><path d="M-4 ${h*.5}Q${w*.5} ${h*.4} ${w+4} ${h*.56}" stroke="#f0592b" stroke-width="3"/><path d="M${w*.45} ${h*.96}Q${w*.95} ${h*.86} ${w+3} ${h*.6}" stroke="#12a594" stroke-width="7"/><path d="M-3 ${h*.7}Q${w*.12} ${h*.84} ${w*.4} ${h*.9}" stroke="#3b4fc4" stroke-width="4"/></g>`+tx('SHA',c,h*.45,46,w*.84,'#17181b')+tx('KER',c,h*.69,46,w*.84,'#17181b')+`<path d="M${w*.24} ${h*.715}H${w*.8}L${w*.76} ${h*.79}H${w*.2}Z" fill="#2a3fae"/>`+tx('SPORT',c,h*.775,9.5,w*.46,'#fff')},
+ tb:(w,h)=>`<rect width="${w}" height="${h}" fill="#0b7a3a"/>`+tuborg(w,h*.53,'t'+h)
 };
+const tuborg=(w,m,i)=>{const c=w/2,r=w*.41;return `${krone(c,m-r-9,.95,'#f3f5f4')}<circle cx="${c}" cy="${m}" r="${r}" fill="#0a6a32" stroke="#f3f5f4" stroke-width="2"/><circle cx="${c}" cy="${m}" r="${r*.62}" fill="#f3f5f4"/><path d="M-2 ${m-9}Q${c} ${m-12} ${w+2} ${m-9}V${m+9}Q${c} ${m+12}-2 ${m+9}Z" fill="#f3f5f4"/><path d="M0 ${m-7.5}Q${c} ${m-10.5} ${w} ${m-7.5}M0 ${m+7.5}Q${c} ${m+10.5} ${w} ${m+7.5}" fill="none" stroke="#0b7a3a" stroke-width=".7"/><path id="${i}" d="M${c-r*.71} ${m}A${r*.71} ${r*.71} 0 0 1 ${c+r*.71} ${m}" fill="none"/><text font-size="9.5" font-weight="700" fill="#e3cf8a" text-anchor="middle"><textPath href="#${i}" startOffset="50%">TUBORG</textPath></text>`+tx('GRØN',c,m+5.2,15,w*.74,'#12261b')+tx('PILSNER',c,m+r*.86,6,r*.98,'#e3cf8a')};
 const etiket=(c,m,r)=>`<clipPath id="e${Math.round(m)}"><circle cx="${c}" cy="${m}" r="${r}"/></clipPath><g clip-path="url(#e${Math.round(m)})"><rect x="${c-r}" y="${m-r}" width="${2*r}" height="${2*r}" fill="#fff6e6"/>${[-75,-50,-25,0,25,50,75].map(a=>`<path transform="translate(${c} ${m}) rotate(${a})" d="M0 0L-3.2-40H3.2Z" fill="#ffc069"/>`).join('')}<rect x="${c-r}" y="${m+4}" width="${2*r}" height="${r}" fill="#ee5a17"/></g><circle cx="${c}" cy="${m}" r="${r}" fill="none" stroke="#fff6e6" stroke-width="1.6"/>${krone(c,m-r*.62,.55,'#23242a')}`+tx('BREEZER',c,m+3.5,15.5,r*2.06,'#23242a','stroke="#fff6e6" stroke-width="1.6" paint-order="stroke"')+tx('ORANGE',c,m+13.5,7,r*1.1,'#fff');
 const can=(w,h,z,q)=>ramme(w,h,'c'+q+Math.round(z),`M8 5H${w-8}C${w-6} 12 ${w} 12 ${w} 21V${h-12}C${w} ${h-5} ${w-5} ${h-4} ${w-7} ${h}H7C5 ${h-4} 0 ${h-5} 0 ${h-12}V21C0 12 6 12 8 5Z`,MOTIV[q](w,h)+`<path d="M0 0H${w}V11Q${w/2} 15 0 11ZM0 ${h-7}Q${w/2} ${h-3} ${w} ${h-7}V${h}H0Z" fill="url(#gs)"/>`,`<ellipse cx="${w/2}" cy="5" rx="${w/2-8}" ry="3.6" fill="#f4f6f9"/><ellipse cx="${w/2}" cy="5.3" rx="${w/2-11}" ry="2.3" fill="#8792a3"/><ellipse cx="${w/2}" cy="5.6" rx="5" ry="1.1" fill="#dfe4ea"/>`);
-const bottle=(w,h,z,q)=>{const c=w/2,br=q=='br';
+const bottle=(w,h,z,q)=>{const c=w/2,br=q=='br',sp=q=='sp',tb=q=='tb';
  return ramme(w,h,'b'+q,`M${c-8} 8H${c+8}V48C${c+9} 70 ${w} 72 ${w} 96V${h-10}Q${w} ${h} ${w-10} ${h}H10Q0 ${h} 0 ${h-10}V96C0 72 ${c-9} 70 ${c-8} 48Z`,
- `<rect width="${w}" height="${h}" fill="#dfe8ee"/><rect y="${br?20:42}" width="${w}" height="${h}" fill="${br?'#f7a531':'#e6e59a'}"/><rect y="${h-9}" width="${w}" height="9" fill="#fff" opacity=".35"/>`+(br?`<rect y="18" width="${w}" height="31" fill="#f2641c"/><rect y="47" width="${w}" height="2" fill="#fff6e6"/>`+tx('BREEZER',c,31,6,14.5,'#fff')+tx('ORANGE',c,39,4.6,12,'#ffe2b8')+etiket(c,134,w*.48):
- tx('SHA',c,32,12.5,13.5,'#17181b')+tx('KER',c,42.5,12.5,13.5,'#17181b')+[[4,108],[34,104],[38,130],[1,144],[32,156],[10,166]].map(([x,y])=>`<path d="M${x} ${y}l10-7l2 2l-10 7Z" fill="#8a8c7a" opacity=".7"/>`).join('')+tx('SHA',c,132,38,w*.82,'#17181b')+tx('KER',c,160,38,w*.82,'#17181b')+tx('ORIGINAL',c,170,7.5,w*.62,'#5c5e50')),
- `<rect x="${c-9.5}" y="1" width="19" height="10" rx="2.5" fill="${br?'url(#gs)':'#1b1c20'}"/><path d="M${c-6} 3V10M${c-2} 3V10M${c+2} 3V10M${c+6} 3V10" stroke="${br?'#7f8a99':'#4a4c54'}" stroke-width=".9"/>`)};
-const ART={rb:[[can,53,130,25],[can,57,154,35.5],[can,66,170,47.3]],br:[[can,53,130,25],[bottle,50,196,27.5]],cs:[[bottle,50,196,27.5],[can,58,148,33]],tb:[[can,66,124,33],[can,66,170,50]]};
+ `<rect width="${w}" height="${h}" fill="${tb?'#0a5c2c':'#dfe8ee'}"/><rect y="${br?20:42}" width="${w}" height="${h}" fill="${br?'#f7a531':sp?'#eef5f9':tb?'#0c6e35':'#e6e59a'}"/><rect y="${h-9}" width="${w}" height="9" fill="#fff" opacity=".35"/>`+(br?`<rect y="18" width="${w}" height="31" fill="#f2641c"/><rect y="47" width="${w}" height="2" fill="#fff6e6"/>`+tx('BREEZER',c,31,6,14.5,'#fff')+tx('ORANGE',c,39,4.6,12,'#ffe2b8')+etiket(c,134,w*.48):tb?`<path d="M0 22H${w}V40Q${c} 46 0 40Z" fill="#f3f5f4"/>`+krone(c,27,.42,'#0b7a3a')+tx('GRØN',c,38.5,6,13,'#12261b')+tuborg(w,138,'tf'):
+ (sp?`<rect y="19" width="${w}" height="26" fill="#8fd0f2"/><rect y="92" width="${w}" height="84" fill="#5fb9ea"/><path d="M0 92H${w}V104Q${c} 118 0 100Z" fill="#b9e2f7"/><path d="M0 176V160Q${c} 176 ${w} 158V176Z" fill="#2f93d6"/>`:'')+tx('SHA',c,32,12.5,13.5,'#17181b')+tx('KER',c,42.5,12.5,13.5,'#17181b')+(sp?[]:[[4,108],[34,104],[38,130],[1,144],[32,156],[10,166]]).map(([x,y])=>`<path d="M${x} ${y}l10-7l2 2l-10 7Z" fill="#8a8c7a" opacity=".7"/>`).join('')+tx('SHA',c,132,38,w*.82,'#17181b')+tx('KER',c,160,38,w*.82,'#17181b')+tx(sp?'SPORT':'ORIGINAL',c,170,sp?9:7.5,w*(sp?.5:.62),sp?'#fff':'#5c5e50')),
+ `<rect x="${c-9.5}" y="1" width="19" height="10" rx="2.5" fill="${br?'url(#gs)':tb?'#d8b24a':'#1b1c20'}"/><path d="M${c-6} 3V10M${c-2} 3V10M${c+2} 3V10M${c+6} 3V10" stroke="${br?'#7f8a99':tb?'#8f7224':'#4a4c54'}" stroke-width=".9"/>`)};
+const ART={rb:[[can,53,130,25],[can,57,154,35.5],[can,66,170,47.3]],br:[[can,53,130,25],[bottle,50,196,27.5]],cs:[[bottle,50,196,27.5],[can,58,148,33],[bottle,50,196,27.5,'sp','sport'],[can,58,148,33,'sp','sport']],tb:[[can,66,124,33,'','daase'],[bottle,54,190,33,'','flaske'],[can,66,170,50]]};
+// udgaver, man kan vælge ved at trykke på et billede
+const VR={sport:{n:'Sport',v:'Sport',t:v=>/sport/i.test(v),h:' på Sport. Tilbud på "flere varianter" kan også gælde Sport.'},flaske:{n:'Flaske',v:'Flaske',t:v=>/flask/i.test(v),h:' på flasker. Nogle butikker skriver ikke, om det er dåser eller flasker.'},daase:{n:'Dåse',v:'Dåse',t:v=>!/flask/i.test(v),h:' på dåser. Nogle af dem skriver ikke, om det er dåser eller flasker.'}};
 let shown='';
-const setProd=()=>{const q=st.prod;if(shown==q)return false;shown=q;$('cans').innerHTML=ART[q].map(([f,w,h,z])=>`<button type="button" data-v="${z}">${f(w,h,z,q)}<span>${num(z)} cl</span></button>`).join('');$('fz').innerHTML=PR[q].z.map(z=>`<option value="${z}">${num(z)} cl</option>`).join('');return true};
+const setProd=()=>{const q=st.prod;if(shown==q)return false;shown=q;$('cans').innerHTML=ART[q].map(([f,w,h,z,e,u=''])=>`<button type="button" data-v="${z}" data-w="${u}">${f(w,h,z,e||q)}<span>${u?VR[u].n+' ':''}${num(z)} cl</span></button>`).join('');$('fz').innerHTML=PR[q].z.map(z=>`<option value="${z}">${num(z)} cl</option>`).join('');return true};
 if(!PR[st.prod])st.prod='rb';setProd();
-$('cans').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const v=+x.dataset.v;st.size=st.size==v?0:v;draw()});
+$('cans').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const v=+x.dataset.v,w=x.dataset.w,af=st.size==v&&st.vr==w;st.size=af?0:v;st.vr=af?'':w;draw()});
 function draw(){
- const ny=setProd(),P=PR[st.prod];if(!P.z.includes(st.size))st.size=0;
- $('sort').options[0].textContent='Billigst '+per();$('cans').className=st.size?'':'all';for(const x of $('cans').children)x.setAttribute('aria-pressed',st.size==+x.dataset.v);
- const t=today(),all=[...D,...own.map((r,i)=>({...r,own:i+1}))].filter(r=>(r.t||'rb')==st.prod&&valid(r,t)&&inLand(r)&&(!st.size||r.z==st.size)),har=v=>!v||all.some(r=>r.c==v);if(ny&&!har(st.pack))st.pack=0;
+ const ny=setProd(),P=PR[st.prod];if(!P.z.includes(st.size))st.size=0;if(!ART[st.prod].some(a=>a[3]==st.size&&a[5]==st.vr))st.vr='';const V=VR[st.vr],navn=P.n+(st.vr=='sport'?' Sport':''),slags=navn+(V&&st.vr!='sport'?' '+V.n.toLowerCase():'');
+ $('sort').options[0].textContent='Billigst '+per();$('cans').className=(st.size?'':'all')+($('cans').children.length>2&&st.prod!='rb'?' mange':'');for(const x of $('cans').children)x.setAttribute('aria-pressed',st.size==+x.dataset.v&&(st.vr==x.dataset.w||!st.vr&&st.prod=='tb'));
+ const t=today(),all=[...D,...own.map((r,i)=>({...r,own:i+1}))].filter(r=>(r.t||'rb')==st.prod&&valid(r,t)&&inLand(r)&&(!st.size||r.z==st.size)&&(!V||V.t(r.v))),har=v=>!v||all.some(r=>r.c==v);if(ny&&!har(st.pack))st.pack=0;
  const pk=PK.filter(([v])=>har(v)||v==st.pack).map(([v,x])=>[v,v==1?'1 '+P.e:x]);
- $('h').textContent=P.n+'-priser i '+(st.land=='de'?'Tyskland':'Danmark');seg('land',LA,'land');seg('prod',Object.entries(PR).map(([k,v])=>[k,v.n]),'prod');seg('size',[[0,'Alle størrelser'],...P.z.map(z=>[z,num(z)+' cl'])],'size');seg('pack',pk,'pack');seg('when',WH,'when');
+ $('h').textContent=navn+'-priser i '+(st.land=='de'?'Tyskland':'Danmark');seg('land',LA,'land');seg('prod',Object.entries(PR).map(([k,v])=>[k,v.n]),'prod');seg('size',[[0,'Alle størrelser'],...P.z.map(z=>[z,num(z)+' cl'])],'size');seg('pack',pk,'pack');seg('when',WH,'when');
  let L=all.filter(r=>(!st.pack||r.c==st.pack)&&(st.when=='alle'||(st.when=='snart')==(!!r.a&&r.a>t))&&(r.s+' '+r.v).toLowerCase().includes(st.q.trim().toLowerCase()));
  const mx=Math.max(1,...L.map(unit));
  L.sort((x,y)=>st.sort=='s'?x.s.localeCompare(y.s,'da')||unit(x)-unit(y):st.sort=='p'?x.p-y.p:unit(x)-unit(y));
  const pool=L.filter(r=>!r.u),b=[...(pool.length?pool:L)].sort((x,y)=>unit(x)-unit(y))[0];
  $('best').innerHTML=b?`<b>${kr(unit(b))} kr.</b><span>Billigst ${per()}: ${esc(b.s)}, ${size(b)} til ${b.e?kr(b.e)+' € (ca. '+kr(b.p)+' kr.)':kr(b.p)+' kr.'}${b.a>t?' fra '+day(b.a):''}</span>`:'<span>Ingen priser passer til dit valg.</span>';
- $('n').textContent=L.length?L.length+(L.length==1?' pris':' priser'):all.length&&!har(st.pack)?'Ingen priser på '+pk.find(([v])=>v==st.pack)[1]+' '+P.n+(st.size?' ('+num(st.size)+' cl)':'')+' i '+(st.land=='de'?'Tyskland':'Danmark')+' lige nu. Vælg "Alle pakker" for at se de andre.':all.length?'Ingen priser her. Prøv en anden pakkestørrelse eller periode.':'Ingen aktuelle priser på '+P.n+' fundet her. Prøv det andet land.';
+ $('n').textContent=L.length?L.length+(L.length==1?' pris':' priser')+(V?V.h+' Vælg '+num(st.size)+' cl under billederne for at se alle.':''):all.length&&!har(st.pack)?'Ingen priser på '+pk.find(([v])=>v==st.pack)[1]+' '+slags+(st.size?' ('+num(st.size)+' cl)':'')+' i '+(st.land=='de'?'Tyskland':'Danmark')+' lige nu. Vælg "Alle pakker" for at se de andre.':all.length?'Ingen priser her. Prøv en anden pakkestørrelse eller periode.':'Ingen aktuelle priser på '+slags+(st.vr?' '+num(st.size)+' cl':'')+' fundet her. Prøv det andet land.';
  $('list').innerHTML=L.map(r=>{
   const w=r.own?'Tilføjet af dig '+day(r.d):r.b?(r.a>t?`Tilbud ${day(r.a)} – ${day(r.b)}`:`Tilbud til og med ${day(r.b)}`):r.u?'Senest sete pris':'Hyldepris';
   return `<li class="${b&&unit(r)==unit(b)&&!(r.u&&!b.u)?'top':''}"><div><h3>${esc(r.s)}</h3><p>${size(r)}${r.v?' · '+esc(r.v):''}</p><p><span class="tag">${w}</span>${r.o?' · '+esc(r.o):''}${r.k?` · <a href="${r.k}">Kilde</a>`:''}</p>${r.own?`<button class="del" type="button" data-i="${r.own-1}">Fjern</button>`:''}</div><div class="pr"><b>${kr(r.p)} kr.</b><span>${r.e?kr(r.e)+' € · ':''}${st.size&&r.c==1?per():kr(unit(r))+' '+per()}</span></div><div class="bar"><i style="width:${unit(r)/mx*100}%"></i></div></li>`}).join('');
  save('rb-filter',st);
 }
-for(const k of['prod','land','size','pack','when'])$(k).addEventListener('click',e=>{const v=e.target.dataset.v;if(v===undefined)return;st[k]=k=='pack'||k=='size'?+v:v;draw();$(k).querySelector('[aria-pressed=true]').focus()});
+for(const k of['prod','land','size','pack','when'])$(k).addEventListener('click',e=>{const v=e.target.dataset.v;if(v===undefined)return;if(k=='size')st.vr='';st[k]=k=='pack'||k=='size'?+v:v;draw();$(k).querySelector('[aria-pressed=true]').focus()});
 $('q').value=st.q;$('sort').value=st.sort;
 $('q').oninput=e=>{st.q=e.target.value;draw()};$('sort').onchange=e=>{st.sort=e.target.value;draw()};
 $('list').addEventListener('click',e=>{const i=e.target.dataset.i;if(i===undefined)return;own.splice(+i,1);save('rb-own',own);draw()});
@@ -338,7 +343,7 @@ const F=['fs','fp','fc','fz'],dr=load('rb-draft',{});F.forEach(i=>{if(dr[i])$(i)
 $('f').addEventListener('input',()=>save('rb-draft',Object.fromEntries(F.map(i=>[i,$(i).value]))));
 $('f').addEventListener('submit',e=>{e.preventDefault();const p=parseFloat($('fp').value.replace(',','.')),s=$('fs').value.trim();
  if(!s||!(p>0)){$('msg').textContent='Skriv en butik og en pris som fx 14,95.';return}
- own.push({t:st.prod,s,v:'',c:+$('fc').value,z:+$('fz').value,p,a:'',b:'',g:st.land=='de'?1:0,d:today()});save('rb-own',own);save('rb-draft',{});$('f').reset();
+ own.push({t:st.prod,s,v:VR[st.vr]?.v||'',c:+$('fc').value,z:+$('fz').value,p,a:'',b:'',g:st.land=='de'?1:0,d:today()});save('rb-own',own);save('rb-draft',{});$('f').reset();
  Object.assign(st,{size:0,pack:0,when:'alle',q:''});$('q').value='';$('msg').textContent=s+' er tilføjet under '+PR[st.prod].n+', '+(st.land=='de'?'Tyskland':'Danmark')+'.';draw()});
 draw();
 }

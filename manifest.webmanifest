@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Red Bull-priser i Danmark",
-  "short_name": "Dåsepriser",
+  "name": "Ydrik",
+  "short_name": "Ydrik",
   "description": "Sammenlign priser på Red Bull, Breezer, Cult Shaker og Tuborg.",
   "lang": "da",
   "start_url": "./",

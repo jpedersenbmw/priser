@@ -1,4 +1,4 @@
-# Dåsepriser
+# Ydrik
 
 Installable price page (Danish). Static files, no server.
 
