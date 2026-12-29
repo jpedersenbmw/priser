@@ -1,6 +1,6 @@
 // Prices come from the network when there is one, and from the last saved copy otherwise.
-const PREFIX = 'daasepriser-', CACHE = PREFIX + 'v1', PAGE = './', WAIT = 4000;
-const FILES = [PAGE, 'app.css', 'app.js', 'outfit.woff2', 'manifest.webmanifest', 'icon-192.png', 'icon-180.png'];
+const PREFIX = 'daasepriser-', CACHE = PREFIX + 'v2', PAGE = './', WAIT = 4000;
+const FILES = [PAGE, 'app.css', 'app.js', 'finder.js', 'stores.json', 'outfit.woff2', 'manifest.webmanifest', 'icon-192.png', 'icon-180.png'];
 
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));

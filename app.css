@@ -12,3 +12,19 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #install[hidden]{display:none}
 #install p{flex:1 1 220px}
 #install .go{background:#d5112f;color:#fff;border-color:transparent}
+.find{margin-top:10px;min-height:44px;padding:6px 16px;font-size:15px;background:var(--soft);border-color:transparent;color:var(--ink)}
+li.top .find{background:#ffffff26;color:#fff}
+h3.tap{cursor:pointer}
+dialog.finder{width:min(560px,100%);max-width:none;max-height:88dvh;margin:auto auto 0;padding:0 18px calc(20px + env(safe-area-inset-bottom));border:0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog.finder::backdrop{background:#020a2cb3}
+@media(min-width:700px){dialog.finder{margin:auto;border-radius:22px}}
+.finder .fbar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 10px;background:var(--bg)}
+.finder .fs{font-weight:600}
+html body .finder .fp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:12px 0 16px;align-items:end}
+html body .finder .fp input{background:var(--card);color:var(--ink);border-color:var(--line)}
+.finder .fp .fg{grid-column:1/-1;background:var(--card);color:var(--ink);border-color:var(--line)}
+.finder ol li{align-items:center;padding:12px 14px}
+.finder ol b,.finder ol span{display:block}.finder ol b{font-weight:600;line-height:1.3;overflow-wrap:anywhere}.finder ol span{color:var(--mut)}
+.finder .fr{display:flex;align-items:center;min-height:44px;font-weight:600}
+.finder .fm{width:100%;margin-top:12px}.finder .fm[hidden]{display:none}
+.finder .fn:empty{display:none}.finder .fn{margin-top:14px}.finder .fc{margin-top:14px;font-size:14px;color:var(--mut)}

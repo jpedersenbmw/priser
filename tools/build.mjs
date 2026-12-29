@@ -21,6 +21,6 @@ swap('viewport', /<meta name="viewport"[^>]*>/, `<meta name="viewport" content="
 <link rel="apple-touch-icon" href="icon-180.png">`);
 swap('Google Fonts link', /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/, '<link rel="stylesheet" href="app.css">');
 swap('search note', /<meta name="claude:search"[^>]*>\n?/, '');
-swap('end of page', /<\/body>/, '<script src="app.js"></script></body>');
+swap('end of page', /<\/body>/, '<script src="app.js"></script><script src="finder.js"></script></body>');
 writeFileSync(new URL('../index.html', import.meta.url), h);
 console.log('index.html updated');
