@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><title>Red Bull-priser i Danmark</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04103f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dåsepriser">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e3e7ec,#0a1024);--card:light-dark(#fff,#141c38);--ink:light-dark(#0b1538,#eef2fb);--mut:light-dark(#525c74,#a8b3cc);--line:light-dark(#c9d0da,#2b3658);--blue:light-dark(#0a2a9e,#3f6bff);--deep:#071a66;--red:light-dark(#d5112f,#ff5a70);--soft:light-dark(#e6eaf0,#222c4e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1040px;margin:auto;padding:0 max(16px,4vw)}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:700;letter-spacing:-.02em}h2{font-size:26px;line-height:1.2;font-weight:700}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:8px 16px}
+button{cursor:pointer;font-weight:600;transition:background .15s,color .15s}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{color:#fff;background:linear-gradient(115deg,#04103f 0%,#0a2a9e 62%,#1c4be0 100%);padding:36px 0 104px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 66%,#c3cbd6 66% 67.2%,#e01934 67.2% 74%,transparent 74%);opacity:.95}
+header .in{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;z-index:1}
+#best{margin-top:18px}#best b{display:block;font-size:clamp(56px,12vw,104px);line-height:1;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#best span{display:block;margin-top:10px;font-size:18px;max-width:20em}
+#cans{display:flex;align-items:flex-end;gap:clamp(4px,1.2vw,14px)}
+#cans button{background:none;border:0;padding:0;border-radius:14px;color:#fff;font-size:15px;text-align:center;transform:scale(.92);transform-origin:50% 100%;transition:transform .25s}
+#cans.all button,#cans button:hover{transform:none}#cans button[aria-pressed=true]{transform:scale(1.07)}#cans:not(.all) button:not([aria-pressed=true]) svg{filter:brightness(.55)}
+#cans svg{display:block;height:auto;margin:0 auto 6px}#cans button[aria-pressed=true] span{background:#fff;color:#0a2390}
+#cans span{display:inline-block;padding:2px 10px;border-radius:20px;white-space:nowrap;background:#04103f}
+header :focus-visible{outline-color:#fff}
+@media(max-width:700px){header{padding-top:28px}header .in{grid-template-columns:1fr;gap:18px}#cans{justify-content:center;gap:16px}#best span{font-size:16px}}
+</style>
+<header><div class="in"><div><h1 id="h">Red Bull-priser i Danmark</h1><div id="best" aria-live="polite"></div></div>
+<div id="cans" role="group" aria-label="Vælg størrelse"></div>
+<svg width="0" height="0" style="position:absolute;height:0" aria-hidden="true"><defs>
+<linearGradient id="gs"><stop offset="0" stop-color="#9aa5b4"/><stop offset=".5" stop-color="#eef1f5"/><stop offset="1" stop-color="#a4aebc"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5cff"/><stop offset="1" stop-color="#0a2390"/></linearGradient>
+<linearGradient id="gh"><stop offset="0" stop-color="#020a2c" stop-opacity=".62"/><stop offset=".16" stop-color="#fff" stop-opacity=".1"/><stop offset=".25" stop-color="#fff" stop-opacity=".62"/><stop offset=".35" stop-color="#fff" stop-opacity=".04"/><stop offset=".68" stop-color="#020a2c" stop-opacity=".05"/><stop offset="1" stop-color="#020a2c" stop-opacity=".68"/></linearGradient>
+<radialGradient id="gd" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></radialGradient></defs></svg>
+</div></header>
+<style>
+main.in{margin-top:-72px;position:relative;z-index:2}
+.panel{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 18px 40px -18px #04103f88}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;padding:12px 0 0!important}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}
+.seg button{flex:none;border-color:transparent;background:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+#prod{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;padding:0;margin:0 0 12px;overflow:visible}#prod button{min-height:58px;font-size:17px;padding:6px 4px;border:2px solid transparent}#prod button[aria-pressed=true]{background:#d5112f;color:#fff}
+#land{display:grid;grid-template-columns:1fr 1fr;padding:5px;margin:0;background:var(--soft);border-radius:16px}
+#land button{min-height:54px;font-size:19px;background:none}
+#land button[aria-pressed=true]{background:linear-gradient(120deg,#071a66,#1c4be0);color:#fff}
+#q{flex:1 1 180px}#sort{flex:1 1 180px}
+#n{color:var(--mut);padding:20px 4px 10px;font-weight:600}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 18px 18px;background:var(--card);border-radius:18px}
+li h3{margin:0;font-size:20px;line-height:1.25;font-weight:700}li p{color:var(--mut);font-size:15px}
+.pr{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.pr b{font-size:28px;line-height:1.05;font-weight:700;letter-spacing:-.02em;display:block}.pr span{font-size:14px;color:var(--mut)}
+.bar{grid-column:1/-1;height:8px;margin-top:8px;border-radius:4px;background:var(--soft)}.bar i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+li.top{background:linear-gradient(120deg,#04103f,#0a2a9e);color:#fff}li.top p,li.top .pr span,li.top .tag{color:#d5dcea}
+li.top .bar{background:#ffffff2e}li.top .bar i{background:#ff3b55}
+.tag{font-weight:600;color:var(--ink)}
+.del{min-height:44px;padding:4px 14px;font-size:14px;color:var(--ink)}
+</style>
+<main class="in"><div class="panel">
+<div class="seg" id="prod" role="group" aria-label="Drik"></div>
+<div class="seg" id="land" role="group" aria-label="Land"></div>
+<div class="ctl"><div class="seg" id="size" role="group" aria-label="Størrelse"></div></div>
+<div class="ctl" style="padding-top:4px"><div class="seg" id="pack" role="group" aria-label="Pakkestørrelse"></div></div>
+<div class="ctl" style="padding-top:4px"><div class="seg" id="when" role="group" aria-label="Hvornår"></div>
+<input id="q" type="search" placeholder="Søg butik eller variant" aria-label="Søg butik eller variant">
+<select id="sort" aria-label="Sortering"><option value="u">Billigst pr. 25 cl</option><option value="p">Lavest samlet pris</option><option value="s">Butik A–Å</option></select></div>
+</div>
+<p id="n" aria-live="polite"></p><ol id="list"></ol>
+</main>
+<style>
+.add{background:linear-gradient(100deg,#aeb7c3,#eef1f5 45%,#b9c1cc);color:#0b1538;margin-top:44px;padding:40px 0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px;align-items:end}
+form label{font-size:15px;font-weight:600}form input,form select{width:100%;display:block;margin-top:4px;font-weight:400;background:#fff;color:#0b1538;border-color:#8d97a6}
+form ::placeholder{color:#5d6679}
+form button{background:#d5112f;color:#fff;border-color:transparent}
+footer{padding:36px 0 56px}footer p{max-width:68ch;margin-top:10px}
+</style>
+<section class="add"><div class="in"><h2>Tilføj en pris, du har set</h2><p>Den kommer på listen for den drik og det land, du har valgt øverst, og gemmes kun i din egen browser.</p>
+<form id="f"><label>Butik<input id="fs" required maxlength="40" placeholder="Fx REMA 1000"></label>
+<label>Pris i alt, kr.<input id="fp" required inputmode="decimal" placeholder="14,95"></label>
+<label>Antal<input id="fc" type="number" min="1" max="96" value="1" required></label>
+<label>Størrelse<select id="fz"><option value="25">25 cl</option><option value="35.5">35,5 cl</option><option value="47.3">47,3 cl</option></select></label>
+<button>Tilføj pris</button></form><p id="msg" role="status"></p></div></section>
+<footer class="in"><h2>Om priserne</h2>
+<p>Priserne er tjekket 29. december 2026 og opdateres normalt hver fredag og søndag. Tilbud forsvinder fra listen, når de udløber. Priserne er uden pant, og din lokale butik kan afvige.</p>
+<p>Red Bull-priserne er sidst gennemgået 27. december 2026. "Senest sete pris" betyder, at kilden ikke oplyser, hvornår prisen er fra. De priser tæller ikke med, når appen vælger den billigste, medmindre der ikke er andre.</p>
+<p>Breezer, Cult Shaker og de fleste Tuborg-varianter indeholder alkohol. Tuborg sammenlignes pr. 33 cl, de andre pr. 25 cl. Flere tilbud har et loft over, hvor mange du kan købe til prisen.</p>
+<p>Priser i euro er regnet om med ca. 7,46 kr. pr. euro. Wolt-priser kan være højere end prisen i butikken.</p>
+<p>Ingen aktuel pris fundet: Red Bull hos REMA 1000 og Circle K i Danmark samt Breezer i Tyskland.</p>
+<p>Hver pris har sit eget kildelink. Siden er uafhængig og har ingen forbindelse til Red Bull, Bacardi, CULT eller Tuborg.</p></footer>
+<script>
+{
+const E='https://etilbudsavis.dk/soeg/red%20bull',G='https://goma.gg/tilbud/red-bull';
+// butik, variant, antal, cl, pris, fra, til, grænsebutik, kilde, note
+const D=[
+['365discount','Red Bull',1,25,10,'2026-12-27','2026-12-31',0,E],
+['Løvbjerg','Red Bull',1,25,9.99,'2026-12-27','2026-12-31',0,'https://www.tilbudsugen.dk/offer/Redbull'],
+['Brugsen','Red Bull',1,25,13,'2026-12-27','2027-01-01',0,E],
+['Kvickly','Red Bull',1,25,11,'2026-12-27','2026-12-31',0,E],
+['SuperBrugsen','Red Bull',1,25,11,'2026-12-27','2026-12-31',0,E],
+['SPAR','Red Bull',1,25,12,'2026-12-27','2026-12-31',0,E],
+['Min Købmand','Red Bull',1,25,12,'2026-12-27','2026-12-31',0,E],
+['Netto','Red Bull',4,25,39,'2026-12-27','2026-12-31',0,E],
+['Lidl','Red Bull',8,25,79,'2026-12-27','2026-12-31',0,E,'65 kr. med Lidls app'],
+['Bilka','Red Bull',24,25,199,'2026-12-25','2026-12-31',0,E],
+['føtex','Red Bull',24,25,199,'2026-12-27','2026-12-31',0,E],
+['Netto','Original',1,25,15,'','',0,'https://goma.gg/dagligvarer/wolt-09002490216016/wolt-market/energidrik-25-cl-red-bull'],
+['Netto','Original',1,47.3,22.95,'','',0,G],
+['Netto','Sukkerfri',1,35.5,22.5,'','',0,G],
+['Bilka','Original, sukkerfri, Zero og smagsvarianter',1,25,15,'','',0,G],
+['Bilka','Original og sukkerfri',1,35.5,21.5,'','',0,G],
+['Bilka','Original og sukkerfri',1,47.3,25.5,'','',0,G],
+['Bilka','Original og sukkerfri',4,25,54.95,'','',0,G],
+['Bilka','Original',8,25,79,'','',0,G],
+['Bilka','Original',24,25,249,'','',0,G],
+['føtex','Original, sukkerfri, Zero og smagsvarianter',1,25,15,'','',0,G],
+['føtex','Skovmærke og pink grapefrugt',1,25,13,'','',0,G,'Nedsat fra 15 kr., slutdato ikke oplyst'],
+['føtex','Original og sukkerfri',1,35.5,21.5,'','',0,G],
+['føtex','Original',1,47.3,25.5,'','',0,G],
+['føtex','Original og sukkerfri',4,25,44,'','',0,G],
+['Nemlig','Zero og smagsvarianter',1,25,15.75,'','',0,G],
+['Nemlig','Original og sukkerfri',4,25,45,'','',0,G],
+['Nemlig','Original og sukkerfri',24,25,320,'','',0,G],
+['Wolt Market','Original, Zero og smagsvarianter',1,25,18.95,'','',0,G],
+['Wolt Market','Sukkerfri og abrikos-jordbær',1,25,18.5,'','',0,E],
+['Wolt Market','Sukkerfri',4,25,63.5,'','',0,G],
+['Wolt Market','Original',8,25,137.5,'','',0,G],
+['Grenzmarkt Zur Krone','Red Bull',24,25,189.99,'2026-11-25','2027-01-05',1,'https://www.tilbudsugen.dk/offer/Redbull'],
+['fakta Tyskland','Red Bull',24,25,194.99,'2026-12-09','2026-12-31',1,E],
+['Poetzsch Padborg','Original eller sukkerfri',24,25,199,'2026-11-26','2027-01-06',1,E],
+['BorderShop','Red Bull',24,25,199.95,'2026-11-04','2026-12-30',1,E],
+['Fleggaard','Red Bull',24,25,199.99,'2026-12-09','2027-01-05',1,E],
+['CITTI','Original eller sukkerfri',24,25,199.99,'2026-11-27','2027-01-05',1,E],
+['Nielsen Scan-Shop','Red Bull',24,25,200,'2026-10-29','2026-12-31',1,E],
+['Fleggaard','Original, sukkerfri og Zero',1,35.5,17.99,'','',1,E],
+['Calle','Original, sukkerfri og Zero',1,35.5,17.99,'','',1,E]
+].map(([s,v,c,z,p,a,b,g,k,o])=>({s,v,c,z,p,a,b,g,k,o}));
+// ekstra danske butikker: u=1 betyder at prisens dato er ukendt
+const W='Pris via Wolt',S='https://www.supermarktcheck.de/product/39463-red-bull-energy-drink-',A='https://redbull-im-angebot.de/',M='https://www.marktguru.de/b/red-bull',V='https://wolt.com/da/dnk/aabenraa/venue/7-eleven-rdekro/items/energi-og-vitamindrik-28',Y='https://wolt.com/en/dnk/copenhagen/venue/meny-rdovre/items/energidrikke-177',H='https://wolt.com/da/dnk/copenhagen/venue/shell-lyngbyvej/items/energidrikke-29',C='https://bevco.dk/red-bull-energidrik-47-3-cl.-daase/54208',Q='https://www.pricerunner.dk/pl/620-4098743/Foedevarer/Red-Bull-Energy-Drink-250ml-24-stk-Sammenlign-Priser';
+const X=[
+['7-Eleven','Original og sukkerfri',1,25,26,V,W+', Rødekro'],['7-Eleven','Original',1,35.5,32,V,W+', Rødekro'],['7-Eleven','Original',1,47.3,37,V,W+', Rødekro'],['7-Eleven','Original',4,25,80,V,W+', Rødekro'],
+['MENY','Original',1,25,16.95,Y,W+', Rødovre'],['MENY','Sukkerfri',1,35.5,21.95,Y,W+', Rødovre'],['MENY','Original',1,47.3,25,'https://parkvej.meny.dk/produkter/red-bull-energy-47,3-cl-9002490216023','MENY Parkvej'],['MENY','Original',4,25,56.95,Y,W+', Rødovre'],
+['SPAR','Original',1,25,16.95,'https://goma.gg/dagligvarer/wolt-09002490216016/wolt-market/energidrik-25-cl-red-bull'],
+['Shell','Original',1,25,28.95,H,W+', Lyngbyvej'],['Shell','Original',1,35.5,35.95,H,W+', Lyngbyvej'],['Shell','Original',1,47.3,43.95,H,W+', Lyngbyvej'],
+['OK Plus','Original',1,25,26,'https://wolt.com/da/dnk/copenhagen/venue/ok-plus-vanlse/red-bull-itemid-66b9b7ad1f42e9486525f47a',W+', Vanløse'],
+['Bevco','Original',1,47.3,26,C,'Netbutik, evt. fragt kommer oveni'],['Bevco','Original',24,47.3,549,C,'Netbutik, evt. fragt kommer oveni'],
+['MaxGaming','Original',24,25,289,Q,'Netbutik, fragt ca. 39 kr. oveni'],['Bodystore','Original',24,25,419,Q,'Netbutik, fri fragt']
+].map(([s,v,c,z,p,k,o])=>({s,v,c,z,p,a:'',b:'',g:0,k,o,u:1}));
+// tyske butikker i euro: butik, variant, antal, cl, euro, fra, til, kilde, note, u
+const RATE=7.46,T=[
+['ALDI Nord','Flere varianter',6,25,4.49,'2026-12-28','2027-01-02',M],
+['Lidl','Red Bull',24,25,19.99,'2026-12-28','2027-01-02',M,'17,99 € med Lidl Plus'],
+['ALDI Süd','Flere varianter',1,25,.75,'2026-12-28','2027-01-02',M],
+['Kaufland','Flere varianter',1,25,.75,'2026-12-28','2027-01-02',M],
+['Combi','Red Bull',1,25,.79,'2026-12-28','2027-01-02',A],
+['HOL\'AB','Red Bull',24,25,19.92,'2026-12-28','2027-01-02',A,'0,83 € pr. dåse ved køb af 24'],
+['Thomas Philipps','Red Bull',1,25,.92,'2026-12-28','2027-01-02',A],
+['Penny','Red Bull',1,25,.99,'2026-12-28','2027-01-02',A,'0,75 € med Penny-app'],
+['REWE','Red Bull',1,25,.99,'2026-12-28','2027-01-02',A],
+['nahkauf','Red Bull',1,25,.99,'2026-12-28','2027-01-02',A],
+['Budni','Red Bull',1,25,.99,'2026-12-28','2027-01-02',A],
+['CITTI','Red Bull',4,25,4,'2026-12-28','2027-01-05',A,'1,00 € pr. dåse ved køb af 4'],
+['Travel Free','Red Bull',1,25,.99,'','2026-12-31',A,'Grænsebutik'],
+['Getränke Quelle','Red Bull',1,25,1.11,'','2026-12-31',A],
+['GetränkeLAND','Red Bull',1,25,1.19,'','2027-01-02',A],
+['Netto Marken-Discount','Red Bull',1,25,1.49,'','',M],
+['Netto Marken-Discount','Sukkerfri',1,35.5,1.54,'','','https://www.supermarktcheck.de/netto-marken-discount/sortiment/hersteller/red-bull/','',1],
+['Netto Marken-Discount','Sukkerfri og smagsvarianter',24,35.5,47.76,'','','https://www.netto-online.de/marken/red-bull','Netbutik, evt. fragt kommer oveni'],
+['EDEKA','Original',1,25,1.99,'','',S,'Set 23. okt.'],
+['EDEKA','Sukkerfri',1,35.5,1.89,'','','https://www.supermarktcheck.de/edeka/sortiment/hersteller/red-bull/','',1],
+['EDEKA','Original',1,47.3,2.59,'','',S,'Set 23. okt.'],
+['EDEKA','Original',4,25,5.49,'','',S,'Set 23. okt.'],
+['REWE','Original',1,25,1.89,'','',S,'',1],
+['REWE','Sukkerfri',1,35.5,1.89,'','','https://www.supermarktcheck.de/rewe/sortiment/hersteller/red-bull/','',1],
+['REWE','Original',1,47.3,2.49,'','',S,'',1],
+['Globus','Original',1,35.5,1.85,'','','https://produkte.globus.de/getraenke/soft-drinks/energy-sportgetraenke/9002490206840/energy-drink-original','Fra-pris'],
+['Globus','Original',1,47.3,2.39,'','','https://produkte.globus.de/getraenke/soft-drinks/energydrinks-sportgetraenke/90376139/energy-drink-original','Fra-pris'],
+['Globus','Original',4,25,4.99,'','',S,'',1]
+].map(([s,v,c,z,e,a,b,k,o,u])=>({s,v,c,z,e,p:Math.round(e*RATE*100)/100,a,b,g:1,k,o,u}));
+D.push(...X,...T);
+// Tuborg (tb), Breezer (br) og Cult Shaker (cs): produkt, butik, variant, antal, cl, pris i kr., fra, til, grænsebutik, kilde, note
+const B='https://etilbudsavis.dk/soeg/breezer',BG='https://goma.gg/tilbud/breezer',K='https://etilbudsavis.dk/soeg/cult%20shaker',KT='https://www.tilbudsaviseronline.dk/tilbud/shaker';
+const U='https://etilbudsavis.dk/soeg/tuborg',UG='https://goma.gg/tilbud/tuborg';
+const N=[
+['tb','Bilka','Dåse, Grøn',18,33,65,'2026-12-25','2026-12-31',0,U,'Kun hele pakker'],
+['tb','Bilka','Dåse, Classic',15,33,65,'2026-12-25','2026-12-31',0,U,'Kun hele pakker'],
+['tb','365discount','Dåse, Grøn',18,33,69,'2026-12-27','2026-12-31',0,U],
+['tb','365discount','Dåse, Classic',15,33,69,'2026-12-27','2026-12-31',0,U],
+['tb','SuperBrugsen','Dåse, Grøn',18,33,69,'2026-12-27','2026-12-31',0,U],
+['tb','SuperBrugsen','Dåse, Classic',15,33,69,'2026-12-27','2026-12-31',0,U],
+['tb','Kvickly','Dåse, Grøn',18,33,69,'2026-12-27','2026-12-31',0,U],
+['tb','Kvickly','Dåse, Classic',15,33,69,'2026-12-27','2026-12-31',0,U],
+['tb','føtex','Dåse, Grøn',18,33,79,'','',0,UG,'Nedsat fra 95 kr., slutdato ikke oplyst'],
+['tb','føtex','Dåse, Classic',15,33,79,'','',0,UG,'Nedsat fra 95 kr., slutdato ikke oplyst'],
+['tb','MENY','Dåse, Grøn',18,33,85,'2026-12-27','2026-12-31',0,U],
+['tb','MENY','Dåse, Classic',15,33,85,'2026-12-27','2026-12-31',0,U],
+['tb','SPAR','Dåse, Grøn',18,33,85,'2026-12-27','2026-12-31',0,U],
+['tb','SPAR','Dåse, Classic',15,33,85,'2026-12-27','2026-12-31',0,U],
+['tb','Brugsen','Dåse, Grøn',18,33,89,'2026-12-27','2027-01-01',0,U],
+['tb','Brugsen','Dåse, Classic',15,33,89,'2026-12-27','2027-01-01',0,U],
+['tb','Wolt Market','Dåse, Grøn',18,33,105,'','',0,UG],
+['tb','Wolt Market','Dåse, Classic',15,33,105,'','',0,UG],
+['tb','Netto','Dåse, Classic og Classic 0,0 %',15,33,69,'2026-12-27','2026-12-31',0,U,'Højst 6 pakker pr. variant'],
+['tb','SuperBrugsen','Kasse med flasker, Grøn eller Classic',30,33,99,'2026-12-27','2026-12-31',0,U],
+['tb','Kvickly','Kasse med flasker, Grøn eller Classic',30,33,99,'2026-12-27','2026-12-31',0,U],
+['tb','MENY','Kasse med flasker, Grøn eller Classic',30,33,99.95,'2026-12-27','2026-12-31',0,U,'Højst 4 kasser'],
+['tb','SPAR','Kasse med flasker, Grøn eller Classic',30,33,99.95,'2026-12-27','2026-12-31',0,U,'Højst 4 kasser'],
+['tb','Bilka','Kasse med flasker, Grøn eller Classic',30,33,105,'2026-12-25','2026-12-31',0,U,'Højst 6 kasser'],
+['tb','Min Købmand','Kasse med flasker, Grøn eller Classic',30,33,110,'2026-12-27','2026-12-31',0,U],
+['tb','føtex','Kasse med flasker, Grøn eller Classic',30,33,140,'2026-12-27','2026-12-31',0,U],
+['tb','REMA 1000','Classic, Guld og Pilsner',1,33,3.5,'2026-12-27','2026-12-31',0,U,'Højst 72 stk., derefter op til 8,50 kr.'],
+['tb','REMA 1000','Classic, Guld og Pilsner',24,33,84,'2026-12-27','2026-12-31',0,U,'Højst 72 stk.'],
+['tb','REMA 1000','Grøn',4,50,60,'','',0,U],
+['tb','føtex','Classic øko og Nul',1,33,7,'','',0,UG,'Nedsat fra 8 kr., slutdato ikke oplyst'],
+['tb','føtex','Guld',1,50,22.95,'','',0,U],
+['tb','Wolt Market','Guld',6,33,55.95,'','',0,U],
+['tb','Nemlig','Dåse, Julebryg',15,33,79.95,'','',0,UG,'Nedsat fra 109 kr., slutdato ikke oplyst'],
+['tb','CITTI','Grøn',24,33,69.99,'2026-11-27','2027-01-05',1,U],
+['tb','Fleggaard','Nul 0,0 %',24,33,69.99,'2026-12-09','2027-01-05',1,U],
+['tb','Fleggaard','Classic, Guld eller Rød',24,33,75,'2026-12-09','2027-01-05',1,U],
+['tb','Calle','Pilsner eller Nul 0,0 %',24,33,79.99,'2026-12-09','2027-01-05',1,U],
+['tb','Calle','Classic, Guld eller Rød',24,33,82.82,'2026-12-09','2027-01-05',1,U],
+['tb','Nielsen Scan-Shop','Grøn',24,33,78,'2026-10-29','2026-12-31',1,U],
+['tb','Nielsen Scan-Shop','Classic, Guld eller Rød',24,33,82,'2026-10-29','2026-12-31',1,U],
+['tb','BorderShop','Classic økologisk',24,33,69.95,'2026-11-04','2026-12-30',1,U],
+['tb','BorderShop','Julebryg',24,33,77.77,'2026-11-04','2026-12-30',1,'https://www.tilbudsaviseronline.dk/tilbud/julebryg'],
+['tb','BorderShop','Classic eller Guld',24,33,81.95,'2026-11-04','2026-12-30',1,U],
+['tb','Poetzsch Padborg','Tuborg øl',24,33,84,'2026-11-26','2027-01-06',1,'https://www.tilbudsaviseronline.dk/tilbud/tuborg'],
+['br','REMA 1000','Flaske, flere varianter',1,27.5,5,'2026-12-27','2026-12-31',0,B,'Højst 6 pr. variant'],
+['br','SuperBrugsen','Flaske, flere varianter',1,27.5,5,'2026-12-27','2026-12-31',0,B,'Højst 24 pr. kunde'],
+['br','Kvickly','Flaske, flere varianter',1,27.5,5,'2026-12-27','2026-12-31',0,B,'Højst 24 pr. kunde'],
+['br','365discount','Dåse',1,25,5,'2026-12-27','2026-12-31',0,B,'Højst 24 pr. kunde'],
+['br','SuperBrugsen','Dåse, appelsin',1,25,5,'2026-12-27','2026-12-31',0,BG,'Højst 24 pr. kunde'],
+['br','Bilka','Flaske, flere varianter',1,27.5,8,'2026-12-25','2026-12-31',0,B],
+['br','Min Købmand','Flaske, jordbær, ananas eller appelsin',1,27.5,8,'2026-12-27','2026-12-31',0,B],
+['br','MENY','Flaske, flere varianter',1,27.5,8,'2026-12-27','2026-12-31',0,B],
+['br','SPAR','Flaske, flere varianter',1,27.5,8,'2026-12-27','2026-12-31',0,B],
+['br','føtex','Flaske, flere varianter',1,27.5,9,'2026-12-27','2026-12-31',0,B],
+['br','Brugsen','Flaske, flere varianter',1,27.5,9,'2026-12-27','2027-01-01',0,B],
+['br','Bilka','Dåse, appelsin og ananas',1,25,12,'','',0,BG],
+['br','føtex','Dåse, appelsin og ananas',1,25,12,'','',0,BG],
+['br','Netto','Dåse, appelsin',1,25,12,'','',0,BG],
+['br','Nemlig','Flaske, ananas og appelsin',1,27.5,14.95,'','',0,BG],
+['br','Nemlig','Flaske, øvrige varianter',1,27.5,15.75,'','',0,BG],
+['br','Nemlig','Dåse, ananas eller appelsin',24,25,199.95,'','',0,BG,'Nedsat fra 275 kr., slutdato ikke oplyst'],
+['br','Wolt Market','Flaske, passionsfrugt og mango',1,27.5,18.5,'','',0,B],
+['cs','Netto','Flaske',1,27.5,5,'2026-12-27','2026-12-31',0,K,'Højst 24 pr. variant'],
+['cs','REMA 1000','Flaske',1,27.5,5,'2026-12-27','2026-12-31',0,K,'Højst 6 pr. variant'],
+['cs','Bilka','Flaske, flere varianter',1,27.5,5,'2026-12-25','2026-12-31',0,K,'Højst 48 pr. variant'],
+['cs','365discount','Shaker',1,27.5,5,'2026-12-27','2026-12-31',0,K,'Højst 24 pr. kunde. Avisen skriver 25–33 cl'],
+['cs','føtex','Shaker',1,27.5,9,'2026-12-27','2026-12-31',0,B,'Avisen skriver 25–33 cl'],
+['cs','Brugsen','Shaker',1,27.5,9,'2026-12-27','2027-01-01',0,K,'Avisen skriver 25–33 cl'],
+['cs','LET-KØB','Flere varianter',1,27.5,10,'2026-12-28','2026-12-31',0,K],
+['cs','føtex','Sport',1,27.5,16.75,'','',0,K],
+['cs','Wolt Market','Sport og appelsin',1,27.5,19.5,'','',0,K],
+['cs','Wolt Market','Dåse, Sport',6,33,83.5,'','',0,K],
+['cs','Bevco','Flaske, Sport',1,27.5,17,'','',0,'https://www.bevco.dk/products/cult-shaker-sport-56714','Netbutik, evt. fragt kommer oveni'],
+['cs','Bevco','Flaske, Sport',24,27.5,339,'','',0,'https://www.bevco.dk/products/cult-shaker-sport-56714','Netbutik, evt. fragt kommer oveni'],
+['cs','fakta Tyskland','Dåse',6,33,58.99,'2026-12-09','2026-12-31',1,KT],
+['cs','BorderShop','Dåse',6,33,59.95,'2026-11-04','2026-12-30',1,KT],
+['cs','Poetzsch Padborg','Dåse, 10 % alkohol',6,33,59,'2026-11-26','2027-01-06',1,KT],
+['cs','Nielsen Scan-Shop','Dåse, original',18,33,99.14,'','',1,'https://nielsen.discount/en/products/2000027','13,29 € omregnet til kroner']
+].map(([t,s,v,c,z,p,a,b,g,k,o])=>({t,s,v,c,z,p,a,b,g,k,o}));
+D.push(...N);
+const PR={rb:{n:'Red Bull',e:'dåse',z:[25,35.5,47.3]},br:{n:'Breezer',e:'stk.',z:[25,27.5]},cs:{n:'Cult Shaker',e:'stk.',z:[27.5,33]},tb:{n:'Tuborg',e:'stk.',z:[33,50],b:33}};
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const kr=n=>n.toLocaleString('da-DK',{minimumFractionDigits:2,maximumFractionDigits:2}),num=n=>n.toLocaleString('da-DK');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return d+'. '+['jan.','feb.','mar.','apr.','maj','jun.','jul.','aug.','sep.','okt.','nov.','dec.'][m-1]};
+const unit=r=>r.p/r.c/(st.size?1:r.z/(PR[st.prod].b||25)),per=()=>st.size?'pr. '+PR[st.prod].e:'pr. '+(PR[st.prod].b||25)+' cl',size=r=>(r.c>1?r.c+' × ':'')+num(r.z)+' cl';
+let own=load('rb-own',[]);
+const st=Object.assign({prod:'rb',size:0,pack:0,when:'alle',sort:'u',land:'dk',q:''},load('rb-filter',{}));
+const PK=[[0,'Alle pakker'],[1,'1 dåse'],[4,'4-pak'],[6,'6-pak'],[8,'8-pak'],[15,'15-pak'],[18,'18-pak'],[24,'24-pak'],[30,'30-kasse']],WH=[['alle','Nu og kommende'],['nu','Gælder i dag'],['snart','Kommende']];
+const LA=[['dk','Danmark'],['de','Tyskland']],inLand=r=>!!r.g==(st.land=='de');
+const seg=(id,a,k)=>$(id).innerHTML=a.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${st[k]==v}">${t}</button>`).join('');
+const valid=(r,t)=>!r.b||r.b>=t;
+const can=(w,h,z)=>{const b=`M8 5H${w-8}C${w-6} 12 ${w} 12 ${w} 21V${h-12}C${w} ${h-5} ${w-5} ${h-4} ${w-7} ${h}H7C5 ${h-4} 0 ${h-5} 0 ${h-12}V21C0 12 6 12 8 5Z`,id='c'+Math.round(z),m=h*.5,
+ dr=[[.12,.24,1.6],[.8,.2,1.2],[.68,.3,2],[.9,.42,1.5],[.1,.52,2.1],[.2,.64,1.2],[.84,.66,2.2],[.7,.76,1.3],[.3,.84,1.9],[.55,.9,1.3],[.9,.86,1.6],[.42,.2,1.1]];
+ return `<svg viewBox="-3 0 ${w+6} ${h+6}" style="width:clamp(${w*1.12}px,${w*.19}vw,${w*1.6}px)" aria-hidden="true"><ellipse cx="${w/2}" cy="${h}" rx="${w/2+2}" ry="4.5" fill="#020a2c" opacity=".5"/><clipPath id="${id}"><path d="${b}"/></clipPath><g clip-path="url(#${id})"><rect width="${w}" height="${h}" fill="url(#gs)"/><path d="M0 ${h*.36}L${w} ${h*.2}V${h*.68}L0 ${h*.84}Z" fill="url(#gb)"/><path d="M0 ${h*.86}L${w} ${h*.7}V${h*.75}L0 ${h*.91}Z" fill="#e01934"/><path transform="translate(${w/2} ${m}) scale(${w/53})" d="M5-24L-11 5H-1L-6 25L13-7H3Z" fill="#fff"/><rect width="${w}" height="${h}" fill="url(#gh)"/>${dr.map(([x,y,q])=>`<ellipse cx="${x*w}" cy="${y*h}" rx="${q}" ry="${q*1.25}" fill="url(#gd)"/>`).join('')}<path d="M0 20Q${w/2} 25 ${w} 20" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/></g><ellipse cx="${w/2}" cy="5" rx="${w/2-8}" ry="3.6" fill="#f4f6f9"/><ellipse cx="${w/2}" cy="5.3" rx="${w/2-11}" ry="2.3" fill="#8792a3"/><ellipse cx="${w/2}" cy="5.6" rx="5" ry="1.1" fill="#dfe4ea"/></svg>`};
+const bottle=(w,h,z,q)=>{const c=w/2,b=`M${c-8} 8H${c+8}V44C${c+8} 60 ${w} 64 ${w} 84V${h-10}Q${w} ${h} ${w-10} ${h}H10Q0 ${h} 0 ${h-10}V84C0 64 ${c-8} 60 ${c-8} 44Z`,id='b'+q,f=q=='br'?'#ff8a1f':'#e9eef7';
+ return `<svg viewBox="-3 0 ${w+6} ${h+6}" style="width:clamp(${w*1.12}px,${w*.19}vw,${w*1.6}px)" aria-hidden="true"><ellipse cx="${c}" cy="${h}" rx="${c+2}" ry="4.5" fill="#020a2c" opacity=".5"/><clipPath id="${id}"><path d="${b}"/></clipPath><g clip-path="url(#${id})"><rect width="${w}" height="${h}" fill="#c9d6ee"/><rect y="34" width="${w}" height="${h}" fill="${f}"/><rect y="92" width="${w}" height="58" fill="#fff"/><rect y="92" width="${w}" height="5" fill="#e01934"/><rect y="145" width="${w}" height="5" fill="#0a2390"/>${mark(q,c,121)}<rect width="${w}" height="${h}" fill="url(#gh)"/></g><rect x="${c-9.5}" y="1" width="19" height="10" rx="2.5" fill="url(#gs)"/></svg>`};
+const mark=(q,x,y)=>q=='tb'?`<g transform="translate(${x} ${y})"><path d="M9-5H13Q17-5 17-1V5Q17 9 13 9H9" fill="none" stroke="#0a2390" stroke-width="3"/><path d="M-11-7H9V13Q9 15 7 15H-9Q-11 15-11 13Z" fill="#f5a800"/><path d="M-6-2V10M-1-2V10M4-2V10" stroke="#fff" stroke-width="1.6" opacity=".7"/><path d="M-13-6Q-15-13-8-13Q-5-18 0-15Q6-18 8-13Q13-12 11-6Z" fill="#fff" stroke="#0a2390" stroke-width="1.6"/></g>`:q=='br'?`<g transform="translate(${x} ${y})"><circle r="17" fill="#ff8a1f"/><circle r="14" fill="#ffd9a8"/>${[0,60,120,180,240,300].map(a=>`<path d="M0-2L5-11Q0-14-5-11Z" transform="rotate(${a})" fill="#ff8a1f"/>`).join('')}</g>`:`<g transform="translate(${x} ${y})" stroke="#0a2390" stroke-width="3" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M0-16V16M-4-12L0-8L4-12M-4 12L0 8L4 12" fill="none" transform="rotate(${a})"/>`).join('')}</g>`;
+const dcan=(w,h,z,q)=>can(w,h,z).replace(/<path transform="translate.*?fill="#fff"\/>/,`<circle cx="${w/2}" cy="${h*.52}" r="21" fill="#fff"/>`+mark(q,w/2,h*.52)).replaceAll('c'+Math.round(z)+'"','d'+q+Math.round(z)+'"').replaceAll('#c'+Math.round(z)+')','#d'+q+Math.round(z)+')');
+const ART={rb:[[can,53,125,25],[can,57,154,35.5],[can,65,176,47.3]],br:[[dcan,53,125,25],[bottle,56,196,27.5]],cs:[[bottle,56,196,27.5],[dcan,56,150,33]],tb:[[dcan,56,150,33],[dcan,63,186,50]]};
+let shown='';
+const setProd=()=>{const q=st.prod;if(shown==q)return;shown=q;$('cans').innerHTML=ART[q].map(([f,w,h,z])=>`<button type="button" data-v="${z}">${f(w,h,z,q)}<span>${num(z)} cl</span></button>`).join('');$('fz').innerHTML=PR[q].z.map(z=>`<option value="${z}">${num(z)} cl</option>`).join('')};
+if(!PR[st.prod])st.prod='rb';setProd();
+$('cans').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const v=+x.dataset.v;st.size=st.size==v?0:v;draw()});
+function draw(){
+ setProd();const P=PR[st.prod];if(!P.z.includes(st.size))st.size=0;
+ $('sort').options[0].textContent='Billigst '+per();$('cans').className=st.size?'':'all';for(const x of $('cans').children)x.setAttribute('aria-pressed',st.size==+x.dataset.v);
+ const t=today(),all=[...D,...own.map((r,i)=>({...r,own:i+1}))].filter(r=>(r.t||'rb')==st.prod&&valid(r,t)&&inLand(r)&&(!st.size||r.z==st.size)),pk=PK.filter(([v])=>!v||all.some(r=>r.c==v)).map(([v,x])=>[v,v==1?'1 '+P.e:x]);if(!pk.some(([v])=>v==st.pack))st.pack=0;
+ $('h').textContent=P.n+'-priser i '+(st.land=='de'?'Tyskland':'Danmark');seg('land',LA,'land');seg('prod',Object.entries(PR).map(([k,v])=>[k,v.n]),'prod');seg('size',[[0,'Alle størrelser'],...P.z.map(z=>[z,num(z)+' cl'])],'size');seg('pack',pk,'pack');seg('when',WH,'when');
+ let L=all.filter(r=>(!st.pack||r.c==st.pack)&&(st.when=='alle'||(st.when=='snart')==(!!r.a&&r.a>t))&&(r.s+' '+r.v).toLowerCase().includes(st.q.trim().toLowerCase()));
+ const mx=Math.max(1,...L.map(unit));
+ L.sort((x,y)=>st.sort=='s'?x.s.localeCompare(y.s,'da')||unit(x)-unit(y):st.sort=='p'?x.p-y.p:unit(x)-unit(y));
+ const pool=L.filter(r=>!r.u),b=[...(pool.length?pool:L)].sort((x,y)=>unit(x)-unit(y))[0];
+ $('best').innerHTML=b?`<b>${kr(unit(b))} kr.</b><span>Billigst ${per()}: ${esc(b.s)}, ${size(b)} til ${b.e?kr(b.e)+' € (ca. '+kr(b.p)+' kr.)':kr(b.p)+' kr.'}${b.a>t?' fra '+day(b.a):''}</span>`:'<span>Ingen priser passer til dit valg.</span>';
+ $('n').textContent=L.length?L.length+(L.length==1?' pris':' priser'):all.length?'Ingen priser her. Prøv en anden pakkestørrelse eller periode.':'Ingen aktuelle priser på '+P.n+' fundet her. Prøv det andet land.';
+ $('list').innerHTML=L.map(r=>{
+  const w=r.own?'Tilføjet af dig '+day(r.d):r.b?(r.a>t?`Tilbud ${day(r.a)} – ${day(r.b)}`:`Tilbud til og med ${day(r.b)}`):r.u?'Senest sete pris':'Hyldepris';
+  return `<li class="${b&&unit(r)==unit(b)&&!(r.u&&!b.u)?'top':''}"><div><h3>${esc(r.s)}</h3><p>${size(r)}${r.v?' · '+esc(r.v):''}</p><p><span class="tag">${w}</span>${r.o?' · '+esc(r.o):''}${r.k?` · <a href="${r.k}">Kilde</a>`:''}</p>${r.own?`<button class="del" type="button" data-i="${r.own-1}">Fjern</button>`:''}</div><div class="pr"><b>${kr(r.p)} kr.</b><span>${r.e?kr(r.e)+' € · ':''}${st.size&&r.c==1?per():kr(unit(r))+' '+per()}</span></div><div class="bar"><i style="width:${unit(r)/mx*100}%"></i></div></li>`}).join('');
+ save('rb-filter',st);
+}
+for(const k of['prod','land','size','pack','when'])$(k).addEventListener('click',e=>{const v=e.target.dataset.v;if(v===undefined)return;st[k]=k=='pack'||k=='size'?+v:v;draw();$(k).querySelector('[aria-pressed=true]').focus()});
+$('q').value=st.q;$('sort').value=st.sort;
+$('q').oninput=e=>{st.q=e.target.value;draw()};$('sort').onchange=e=>{st.sort=e.target.value;draw()};
+$('list').addEventListener('click',e=>{const i=e.target.dataset.i;if(i===undefined)return;own.splice(+i,1);save('rb-own',own);draw()});
+const F=['fs','fp','fc','fz'],dr=load('rb-draft',{});F.forEach(i=>{if(dr[i])$(i).value=dr[i]});
+$('f').addEventListener('input',()=>save('rb-draft',Object.fromEntries(F.map(i=>[i,$(i).value]))));
+$('f').addEventListener('submit',e=>{e.preventDefault();const p=parseFloat($('fp').value.replace(',','.')),s=$('fs').value.trim();
+ if(!s||!(p>0)){$('msg').textContent='Skriv en butik og en pris som fx 14,95.';return}
+ own.push({t:st.prod,s,v:'',c:+$('fc').value,z:+$('fz').value,p,a:'',b:'',g:st.land=='de'?1:0,d:today()});save('rb-own',own);save('rb-draft',{});$('f').reset();
+ Object.assign(st,{size:0,pack:0,when:'alle',q:''});$('q').value='';$('msg').textContent=s+' er tilføjet under '+PR[st.prod].n+', '+(st.land=='de'?'Tyskland':'Danmark')+'.';draw()});
+draw();
+}
+</script><script src="app.js"></script></body></html>

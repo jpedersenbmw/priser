@@ -1,0 +1,14 @@
+@font-face{font-family:Outfit;src:url(outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html{background:#04103f;-webkit-text-size-adjust:100%}
+/* Solid strip behind the phone's clock and battery */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:#04103f;z-index:10}
+html body .in{padding-left:max(16px,4vw,env(safe-area-inset-left));padding-right:max(16px,4vw,env(safe-area-inset-right))}
+html body>header{padding-top:calc(28px + env(safe-area-inset-top))}
+html body>footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+/* Under 16px, iPhone zooms in when you tap a field */
+html body form input,html body form select{font-size:16px}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#install{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px;padding:14px 18px;border-radius:18px;background:var(--card)}
+#install[hidden]{display:none}
+#install p{flex:1 1 220px}
+#install .go{background:#d5112f;color:#fff;border-color:transparent}

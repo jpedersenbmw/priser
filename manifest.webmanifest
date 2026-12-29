@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Red Bull-priser i Danmark",
+  "short_name": "Dåsepriser",
+  "description": "Sammenlign priser på Red Bull, Breezer, Cult Shaker og Tuborg.",
+  "lang": "da",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04103f",
+  "theme_color": "#04103f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
