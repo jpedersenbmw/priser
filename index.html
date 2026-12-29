@@ -296,20 +296,21 @@ const mark=(q,x,y)=>q=='tb'?`<g transform="translate(${x} ${y})"><path d="M9-5H1
 const dcan=(w,h,z,q)=>can(w,h,z).replace(/<path transform="translate.*?fill="#fff"\/>/,`<circle cx="${w/2}" cy="${h*.52}" r="21" fill="#fff"/>`+mark(q,w/2,h*.52)).replaceAll('c'+Math.round(z)+'"','d'+q+Math.round(z)+'"').replaceAll('#c'+Math.round(z)+')','#d'+q+Math.round(z)+')');
 const ART={rb:[[can,53,125,25],[can,57,154,35.5],[can,65,176,47.3]],br:[[dcan,53,125,25],[bottle,56,196,27.5]],cs:[[bottle,56,196,27.5],[dcan,56,150,33]],tb:[[dcan,56,150,33],[dcan,63,186,50]]};
 let shown='';
-const setProd=()=>{const q=st.prod;if(shown==q)return;shown=q;$('cans').innerHTML=ART[q].map(([f,w,h,z])=>`<button type="button" data-v="${z}">${f(w,h,z,q)}<span>${num(z)} cl</span></button>`).join('');$('fz').innerHTML=PR[q].z.map(z=>`<option value="${z}">${num(z)} cl</option>`).join('')};
+const setProd=()=>{const q=st.prod;if(shown==q)return false;shown=q;$('cans').innerHTML=ART[q].map(([f,w,h,z])=>`<button type="button" data-v="${z}">${f(w,h,z,q)}<span>${num(z)} cl</span></button>`).join('');$('fz').innerHTML=PR[q].z.map(z=>`<option value="${z}">${num(z)} cl</option>`).join('');return true};
 if(!PR[st.prod])st.prod='rb';setProd();
 $('cans').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const v=+x.dataset.v;st.size=st.size==v?0:v;draw()});
 function draw(){
- setProd();const P=PR[st.prod];if(!P.z.includes(st.size))st.size=0;
+ const ny=setProd(),P=PR[st.prod];if(!P.z.includes(st.size))st.size=0;
  $('sort').options[0].textContent='Billigst '+per();$('cans').className=st.size?'':'all';for(const x of $('cans').children)x.setAttribute('aria-pressed',st.size==+x.dataset.v);
- const t=today(),all=[...D,...own.map((r,i)=>({...r,own:i+1}))].filter(r=>(r.t||'rb')==st.prod&&valid(r,t)&&inLand(r)&&(!st.size||r.z==st.size)),pk=PK.filter(([v])=>!v||all.some(r=>r.c==v)).map(([v,x])=>[v,v==1?'1 '+P.e:x]);if(!pk.some(([v])=>v==st.pack))st.pack=0;
+ const t=today(),all=[...D,...own.map((r,i)=>({...r,own:i+1}))].filter(r=>(r.t||'rb')==st.prod&&valid(r,t)&&inLand(r)&&(!st.size||r.z==st.size)),har=v=>!v||all.some(r=>r.c==v);if(ny&&!har(st.pack))st.pack=0;
+ const pk=PK.filter(([v])=>har(v)||v==st.pack).map(([v,x])=>[v,v==1?'1 '+P.e:x]);
  $('h').textContent=P.n+'-priser i '+(st.land=='de'?'Tyskland':'Danmark');seg('land',LA,'land');seg('prod',Object.entries(PR).map(([k,v])=>[k,v.n]),'prod');seg('size',[[0,'Alle størrelser'],...P.z.map(z=>[z,num(z)+' cl'])],'size');seg('pack',pk,'pack');seg('when',WH,'when');
  let L=all.filter(r=>(!st.pack||r.c==st.pack)&&(st.when=='alle'||(st.when=='snart')==(!!r.a&&r.a>t))&&(r.s+' '+r.v).toLowerCase().includes(st.q.trim().toLowerCase()));
  const mx=Math.max(1,...L.map(unit));
  L.sort((x,y)=>st.sort=='s'?x.s.localeCompare(y.s,'da')||unit(x)-unit(y):st.sort=='p'?x.p-y.p:unit(x)-unit(y));
  const pool=L.filter(r=>!r.u),b=[...(pool.length?pool:L)].sort((x,y)=>unit(x)-unit(y))[0];
  $('best').innerHTML=b?`<b>${kr(unit(b))} kr.</b><span>Billigst ${per()}: ${esc(b.s)}, ${size(b)} til ${b.e?kr(b.e)+' € (ca. '+kr(b.p)+' kr.)':kr(b.p)+' kr.'}${b.a>t?' fra '+day(b.a):''}</span>`:'<span>Ingen priser passer til dit valg.</span>';
- $('n').textContent=L.length?L.length+(L.length==1?' pris':' priser'):all.length?'Ingen priser her. Prøv en anden pakkestørrelse eller periode.':'Ingen aktuelle priser på '+P.n+' fundet her. Prøv det andet land.';
+ $('n').textContent=L.length?L.length+(L.length==1?' pris':' priser'):all.length&&!har(st.pack)?'Ingen priser på '+pk.find(([v])=>v==st.pack)[1]+' '+P.n+(st.size?' ('+num(st.size)+' cl)':'')+' i '+(st.land=='de'?'Tyskland':'Danmark')+' lige nu. Vælg "Alle pakker" for at se de andre.':all.length?'Ingen priser her. Prøv en anden pakkestørrelse eller periode.':'Ingen aktuelle priser på '+P.n+' fundet her. Prøv det andet land.';
  $('list').innerHTML=L.map(r=>{
   const w=r.own?'Tilføjet af dig '+day(r.d):r.b?(r.a>t?`Tilbud ${day(r.a)} – ${day(r.b)}`:`Tilbud til og med ${day(r.b)}`):r.u?'Senest sete pris':'Hyldepris';
   return `<li class="${b&&unit(r)==unit(b)&&!(r.u&&!b.u)?'top':''}"><div><h3>${esc(r.s)}</h3><p>${size(r)}${r.v?' · '+esc(r.v):''}</p><p><span class="tag">${w}</span>${r.o?' · '+esc(r.o):''}${r.k?` · <a href="${r.k}">Kilde</a>`:''}</p>${r.own?`<button class="del" type="button" data-i="${r.own-1}">Fjern</button>`:''}</div><div class="pr"><b>${kr(r.p)} kr.</b><span>${r.e?kr(r.e)+' € · ':''}${st.size&&r.c==1?per():kr(unit(r))+' '+per()}</span></div><div class="bar"><i style="width:${unit(r)/mx*100}%"></i></div></li>`}).join('');
