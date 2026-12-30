@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Ydrik",
   "short_name": "Ydrik",
-  "description": "Sammenlign priser på Red Bull, Breezer, Cult Shaker og Tuborg.",
+  "description": "Sammenlign priser på Red Bull, Breezer, Cult Shaker, Tuborg og Pepsi Max.",
   "lang": "da",
   "start_url": "./",
   "scope": "./",
